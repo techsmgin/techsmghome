@@ -327,6 +327,20 @@ export function QueryBuilderSection({
                 </a>
                 <button
                   type="button"
+                  id="query-copy-brief"
+                  className="btnSecondary"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(formattedSummary).then(() => {
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2500);
+                    }).catch(() => {});
+                  }}
+                >
+                  <Copy size={16} />
+                  {copied ? "Copied!" : "Copy Brief"}
+                </button>
+                <button
+                  type="button"
                   className="btnGhost"
                   onClick={resetForm}
                 >
