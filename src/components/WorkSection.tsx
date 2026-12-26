@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Eye, X } from "lucide-react";
+import { ArrowRight, ExternalLink, Eye, X } from "lucide-react";
 import {
   caseStudies,
   type CaseCategory,
@@ -36,13 +36,15 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
       <div className="container">
         <div className={styles.headerRow}>
           <div>
-            <div className="eyebrow">03 · Selected Outcomes</div>
+            <div className="eyebrow">03 · Clients &amp; Selected Work</div>
             <h2 className="sectionTitle">
-              Products &amp; growth systems engineered for real impact.
+              Live client platforms &amp; products built for real growth.
             </h2>
             <p className="sectionLead">
-              Explore representative builds across mobile applications, fast web
-              portals, and organic search turnarounds.
+              Explore live client deployments like{" "}
+              <strong>physicspeptalk.com</strong> and{" "}
+              <strong>puc.physicspeptalk.com</strong> alongside representative
+              app and web builds.
             </p>
           </div>
 
@@ -75,15 +77,17 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
                   src={assetPath(item.image)}
                   alt={item.imageAlt}
                   className={styles.thumb}
-                  width={800}
-                  height={450}
+                  width={1440}
+                  height={900}
                   loading="lazy"
                 />
               </div>
 
               <div className={styles.cardBody}>
                 <div className={styles.catRow}>
-                  <span className={styles.catTag}>{item.category}</span>
+                  <span className={styles.catTag}>
+                    {item.isFeaturedClient ? `Live Client · ${item.category}` : item.category}
+                  </span>
                   <span className={styles.clientTag}>{item.clientType}</span>
                 </div>
 
@@ -100,15 +104,28 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
                 </div>
 
                 <div className={styles.cardActions}>
-                  <button
-                    type="button"
-                    id={`case-detail-${item.id}`}
-                    className={styles.detailBtn}
-                    onClick={() => setSelectedCase(item)}
-                  >
-                    <Eye size={15} />
-                    Case Breakdown
-                  </button>
+                  <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                    <button
+                      type="button"
+                      id={`case-detail-${item.id}`}
+                      className={styles.detailBtn}
+                      onClick={() => setSelectedCase(item)}
+                    >
+                      <Eye size={15} />
+                      Breakdown
+                    </button>
+                    {item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.detailBtn}
+                      >
+                        <ExternalLink size={14} />
+                        Visit Site
+                      </a>
+                    )}
+                  </div>
                   <button
                     type="button"
                     id={`case-similar-${item.id}`}
@@ -187,6 +204,17 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
             </div>
 
             <div className={styles.modalFooter}>
+              {selectedCase.liveUrl && (
+                <a
+                  href={selectedCase.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btnSecondary"
+                >
+                  <ExternalLink size={15} />
+                  Visit Live Site
+                </a>
+              )}
               <button
                 type="button"
                 className="btnSecondary"

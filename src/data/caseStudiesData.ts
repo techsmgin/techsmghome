@@ -7,6 +7,8 @@ export interface CaseStudy {
   title: string;
   category: CaseCategory;
   clientType: string;
+  isFeaturedClient?: boolean;
+  liveUrl?: string;
   summary: string;
   challenge: string;
   solution: string;
@@ -22,10 +24,60 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: "puc-physicspeptalk",
+    title: "Physics Pep Talk — PUC, KCET & Counselling Portal",
+    category: "SEO & Growth",
+    clientType: "EdTech Client · puc.physicspeptalk.com",
+    isFeaturedClient: true,
+    liveUrl: "https://puc.physicspeptalk.com",
+    summary:
+      "Dedicated discovery, online MCQ test series, faculty showcase, and admission counselling portal built for Karnataka 1st & 2nd PUC and KCET/COMEDK aspirants.",
+    challenge:
+      "Students and parents needed a fast, structured entry point to compare board batches, KCET crash courses, online tests, and one-on-one counselling without getting lost.",
+    solution:
+      "Engineered a high-speed, SEO-structured portal with academic goal pathways, interactive batch highlights, community video proof, and direct WhatsApp/Play Store conversion flows.",
+    impactMetrics: [
+      { label: "Paid Students", value: "5,000+" },
+      { label: "Counselled Students", value: "1,000+" },
+      { label: "Play Store Rating", value: "4.5 ★" },
+    ],
+    stack: ["Web Platform", "Technical SEO", "Online MCQ Tests", "Conversion UX"],
+    image: "/images/client-puc-physicspeptalk.png",
+    imageAlt: "Screenshot of puc.physicspeptalk.com PUC and KCET preparation portal",
+    queryPreset: {
+      services: ["Business Website", "SEO & Online Presence"],
+    },
+  },
+  {
+    id: "physicspeptalk-main",
+    title: "Physics PeP Talk — Course Storefront & Learning Hub",
+    category: "Web & SaaS",
+    clientType: "EdTech Client · physicspeptalk.com",
+    isFeaturedClient: true,
+    liveUrl: "https://physicspeptalk.com",
+    summary:
+      "Full course storefront and student learning platform powering 2nd PUC PCM, KCET, COMEDK, NEET, and Azure (AZ-900) cohorts across web, Android, and Windows.",
+    challenge:
+      "Deliver a unified digital classroom and storefront supporting free demo classes, paid batch enrollments, handwritten notes, DPPs, and doubt-clearing workflows.",
+    solution:
+      "Built an intuitive course catalog with instant search, demo previews, student authentication, and cross-platform links to the Physics PeP Talk mobile and desktop apps.",
+    impactMetrics: [
+      { label: "Annual Students", value: "2,000+" },
+      { label: "Batch Tracks", value: "PUC · KCET · AZ" },
+      { label: "Platforms", value: "Web · Android · Win" },
+    ],
+    stack: ["Course Storefront", "Student Portal", "Mobile App Ecosystem", "Payments"],
+    image: "/images/client-physicspeptalk.png",
+    imageAlt: "Screenshot of physicspeptalk.com main course storefront and featured batches",
+    queryPreset: {
+      services: ["Web App / SaaS", "Mobile App"],
+    },
+  },
+  {
     id: "vyapar-ops-app",
     title: "VyaparOps — SME Invoicing & Stock App",
     category: "App Dev",
-    clientType: "Wholesale & Distribution SME (India)",
+    clientType: "Wholesale & Distribution SME",
     summary:
       "Cross-platform mobile app unifying GST billing, real-time warehouse stock alerts, and UPI payment reminders for field teams.",
     challenge:
@@ -65,29 +117,6 @@ export const caseStudies: CaseStudy[] = [
     imageAlt: "Nexus B2B and D2C web storefront and order portal on laptop",
     queryPreset: {
       services: ["Business Website", "Web App / SaaS"],
-    },
-  },
-  {
-    id: "local-seo-turnaround",
-    title: "Aura Clinics — Technical SEO & Lead Engine",
-    category: "SEO & Growth",
-    clientType: "Multi-Location Healthcare & Wellness",
-    summary:
-      "Complete technical SEO overhaul, Core Web Vitals optimization, and structured local landing pages driving qualified organic bookings.",
-    challenge:
-      "Heavy agency dependence on paid ads with poor Google Maps visibility, duplicate URLs, and 48/100 mobile Lighthouse scores.",
-    solution:
-      "Implemented clean semantic HTML, LocalBusiness & FAQ JSON-LD schema, sub-second image delivery, and conversion-focused query funnels.",
-    impactMetrics: [
-      { label: "Organic Traffic (YoY)", value: "+184%" },
-      { label: "Core Web Vitals", value: "100 / 100" },
-      { label: "Local Pack Visibility", value: "+42.8%" },
-    ],
-    stack: ["Technical SEO", "JSON-LD Schema", "Core Web Vitals", "GA4"],
-    image: "/images/case-seo-growth.jpg",
-    imageAlt: "Organic search growth curve and 100/100 Core Web Vitals metrics",
-    queryPreset: {
-      services: ["SEO & Online Presence", "Business Website"],
     },
   },
 ];
