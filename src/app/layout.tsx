@@ -1,0 +1,168 @@
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, Newsreader, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { siteConfig } from "@/data/siteConfig";
+import { faqItems } from "@/data/faqData";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#111315" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "TechSMG — Digital Products, App & Web Dev, SEO & Software Freelancing",
+    template: "%s | TechSMG",
+  },
+  description:
+    "TechSMG builds end-to-end digital products for ambitious businesses—custom mobile apps, high-converting websites, technical SEO, and senior software freelancing.",
+  keywords: [
+    "TechSMG",
+    "techsmg.in",
+    "software freelancing India",
+    "full stack freelance developer",
+    "mobile app development",
+    "custom website development",
+    "technical SEO services",
+    "online business growth",
+    "Next.js developer India",
+  ],
+  authors: [{ name: siteConfig.brandName, url: siteConfig.url }],
+  creator: siteConfig.brandName,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: siteConfig.url,
+    siteName: siteConfig.brandName,
+    title: "TechSMG — Digital Products, SEO & Senior Software Freelancing",
+    description:
+      "Custom mobile apps, fast websites, technical SEO, and direct senior software engineering for growing businesses.",
+    images: [
+      {
+        url: "/images/hero-studio-showcase.jpg",
+        width: 1200,
+        height: 900,
+        alt: "TechSMG Digital Studio & Software Engineering",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TechSMG — Digital Products, SEO & Software Freelancing",
+    description:
+      "End-to-end app development, websites, technical SEO, and senior software freelancing at techsmg.in.",
+    images: ["/images/hero-studio-showcase.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.legalName,
+      url: siteConfig.url,
+      email: siteConfig.email,
+      description: siteConfig.tagline,
+      areaServed: ["IN", "Global"],
+      sameAs: [siteConfig.githubUrl, siteConfig.linkedinUrl],
+      serviceType: [
+        "Mobile App Development",
+        "Custom Website Development",
+        "Technical SEO & Core Web Vitals",
+        "Software Freelancing",
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#freelancer`,
+      name: siteConfig.freelancer.name,
+      jobTitle: siteConfig.freelancer.role,
+      worksFor: { "@id": `${siteConfig.url}/#organization` },
+      url: `${siteConfig.url}/#freelancing`,
+      sameAs: [siteConfig.githubUrl, siteConfig.linkedinUrl],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('techsmg-theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${newsreader.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </head>
+      <body>
+        <a href="#main-content" className="skipLink">
+          Skip to main content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}
