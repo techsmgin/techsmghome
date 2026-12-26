@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  Copy,
   Mail,
   MessageSquare,
   Phone,
@@ -75,6 +76,7 @@ export function QueryBuilderSection({
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [savedToSheets, setSavedToSheets] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const toggleService = (item: ServiceQueryKey) => {
     setError("");
