@@ -26,28 +26,15 @@
   color: var(--ink-primary);
 }
 
-.brandMark {
-  width: 28px;
-  height: 28px;
+.brandLogo {
+  width: 34px;
+  height: 34px;
   border-radius: 7px;
-  background-color: var(--ink-primary);
-  color: var(--bg-page);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  position: relative;
-}
-
-.brandDot {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: var(--accent-primary);
+  background-color: #ffffff;
+  padding: 2px;
+  object-fit: contain;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
 }
 
 .brandDomain {

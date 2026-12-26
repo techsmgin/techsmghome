@@ -1,4 +1,4 @@
-import { siteConfig } from "@/data/siteConfig";
+import { assetPath, siteConfig } from "@/data/siteConfig";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -7,9 +7,24 @@ export function Footer() {
       <div className="container">
         <div className={styles.grid}>
           <div>
-            <h3 className={styles.brandTitle}>
-              {siteConfig.brandName} · {siteConfig.domain}
-            </h3>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.75rem" }}>
+              <img
+                src={assetPath("/images/techsmg-logo.png")}
+                alt="TechSMG logo"
+                width={38}
+                height={38}
+                style={{
+                  borderRadius: "8px",
+                  backgroundColor: "#ffffff",
+                  padding: "2px",
+                  border: "1px solid var(--border-subtle)",
+                  objectFit: "contain",
+                }}
+              />
+              <h3 className={styles.brandTitle} style={{ margin: 0 }}>
+                {siteConfig.brandName} · {siteConfig.domain}
+              </h3>
+            </div>
             <p className={styles.brandDesc}>{siteConfig.tagline}</p>
             <div className={styles.location}>{siteConfig.location}</div>
           </div>

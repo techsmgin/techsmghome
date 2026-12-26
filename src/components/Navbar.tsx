@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
+import { assetPath } from "@/data/siteConfig";
 import styles from "./Navbar.module.css";
 
 const navItems = [
@@ -73,10 +74,13 @@ export function Navbar() {
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
         <a href="#top" className={styles.brand} aria-label="TechSMG Home">
-          <span className={styles.brandMark} aria-hidden="true">
-            T
-            <span className={styles.brandDot} />
-          </span>
+          <img
+            src={assetPath("/images/techsmg-logo.png")}
+            alt="TechSMG logo"
+            className={styles.brandLogo}
+            width={34}
+            height={34}
+          />
           <span>TechSMG</span>
           <span className={styles.brandDomain}>.in</span>
         </a>
