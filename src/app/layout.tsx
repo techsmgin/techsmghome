@@ -95,6 +95,7 @@ const structuredData = {
       name: siteConfig.legalName,
       url: siteConfig.url,
       email: siteConfig.email,
+      telephone: siteConfig.phoneDisplay,
       description: siteConfig.tagline,
       areaServed: ["IN", "Global"],
       sameAs: [siteConfig.githubUrl, siteConfig.linkedinUrl],

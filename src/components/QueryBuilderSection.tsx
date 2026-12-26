@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Mail,
   MessageSquare,
+  Phone,
   Send,
 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
@@ -251,12 +252,9 @@ export function QueryBuilderSection({
             <div className={styles.directBox}>
               <span className={styles.directLabel}>Prefer Direct Contact?</span>
               <div className={styles.directLinks}>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="btnSecondary"
-                >
-                  <Mail size={16} />
-                  {siteConfig.email}
+                <a href={siteConfig.phoneHref} className="btnSecondary">
+                  <Phone size={16} />
+                  {siteConfig.phoneDisplay}
                 </a>
                 <a
                   href={`https://wa.me/${siteConfig.whatsappNumber}`}
@@ -266,6 +264,13 @@ export function QueryBuilderSection({
                 >
                   <MessageSquare size={16} />
                   WhatsApp
+                </a>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="btnSecondary"
+                >
+                  <Mail size={16} />
+                  {siteConfig.email}
                 </a>
               </div>
             </div>

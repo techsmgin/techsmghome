@@ -6,10 +6,12 @@ export const siteConfig = {
   tagline:
     "End-to-end digital products, websites, technical SEO, and senior software engineering.",
   location: "India · Serving Global & Indian Businesses",
-  // Replace with your live contact details when ready
+  // Contact channels
   email: "hello@techsmg.in",
-  whatsappNumber: "919000000000", // Digits only with country code (e.g. 9198XXXXXXXX)
-  whatsappDisplay: "+91 90000 00000",
+  phoneDisplay: "+91 86183 33210",
+  phoneHref: "tel:+918618333210",
+  whatsappNumber: "918618333210",
+  whatsappDisplay: "+91 86183 33210",
   githubUrl: "https://github.com/techsmgin",
   linkedinUrl: "https://www.linkedin.com/in/techsmgin/",
   queryEndpoint: process.env.NEXT_PUBLIC_QUERY_SCRIPT_URL ?? "",

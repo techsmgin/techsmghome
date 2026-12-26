@@ -49,8 +49,8 @@ export function Footer() {
             <h4 className={styles.colTitle}>Direct Channels</h4>
             <ul className={styles.linkList}>
               <li>
-                <a href={`mailto:${siteConfig.email}`} className={styles.link}>
-                  {siteConfig.email}
+                <a href={siteConfig.phoneHref} className={styles.link}>
+                  Call {siteConfig.phoneDisplay}
                 </a>
               </li>
               <li>
@@ -61,6 +61,11 @@ export function Footer() {
                   className={styles.link}
                 >
                   WhatsApp ({siteConfig.whatsappDisplay})
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.email}`} className={styles.link}>
+                  {siteConfig.email}
                 </a>
               </li>
               <li>
