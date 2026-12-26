@@ -1,4 +1,5 @@
 import { ArrowRight, Code2, ShieldCheck } from "lucide-react";
+import { assetPath } from "@/data/siteConfig";
 import styles from "./HeroSection.module.css";
 
 interface HeroSectionProps {
@@ -68,7 +69,7 @@ export function HeroSection({ onStartFreelanceQuery }: HeroSectionProps) {
 
         <div className={styles.mediaFrame}>
           <img
-            src="/images/hero-studio-showcase.jpg"
+            src={assetPath("/images/hero-studio-showcase.jpg")}
             alt="TechSMG digital product showcase displaying web analytics and mobile application interfaces"
             className={styles.heroImage}
             width={1200}

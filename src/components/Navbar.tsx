@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
 import styles from "./Navbar.module.css";

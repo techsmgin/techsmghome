@@ -8,6 +8,7 @@ import {
   type CaseStudy,
 } from "@/data/caseStudiesData";
 import type { ServiceQueryKey } from "@/data/servicesData";
+import { assetPath } from "@/data/siteConfig";
 import styles from "./WorkSection.module.css";
 
 interface WorkSectionProps {
@@ -71,7 +72,7 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
             <article key={item.id} className={styles.card}>
               <div className={styles.thumbWrap}>
                 <img
-                  src={item.image}
+                  src={assetPath(item.image)}
                   alt={item.imageAlt}
                   className={styles.thumb}
                   width={800}
@@ -152,7 +153,7 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
 
             <div className={styles.modalBody}>
               <img
-                src={selectedCase.image}
+                src={assetPath(selectedCase.image)}
                 alt={selectedCase.imageAlt}
                 className={styles.modalImage}
               />
