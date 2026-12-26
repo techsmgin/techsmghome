@@ -16,10 +16,24 @@ export const siteConfig = {
   linkedinUrl: "https://www.linkedin.com/in/techsmgin/",
   queryEndpoint: process.env.NEXT_PUBLIC_QUERY_SCRIPT_URL ?? "",
   freelancer: {
-    name: "TechSMG Lead Engineering",
-    role: "Senior Full-Stack & Mobile Engineer",
+    name: "Nagarjuna GS & Rohan H",
+    role: "Lead Software Engineers · Full-Stack, Mobile & SEO",
     availability: "Available for Q1–Q2 2027 Engagements",
     experienceSummary:
-      "Direct senior engineering partnership without agency layers—shipping production web platforms, mobile apps, and scalable APIs with clean GitHub workflows.",
+      "Direct partnership with TechSMG's lead engineers—shipping production web platforms, mobile apps, and scalable APIs with clean GitHub workflows and zero agency layers.",
   },
+  leadEngineers: [
+    {
+      initials: "NG",
+      name: "Nagarjuna GS",
+      title: "Lead Software Engineer",
+      focus: "Full-Stack Systems, Mobile Apps & Cloud Architecture",
+    },
+    {
+      initials: "RH",
+      name: "Rohan H",
+      title: "Lead Software Engineer",
+      focus: "Web Platforms, Product Engineering & Technical SEO",
+    },
+  ],
 } as const;

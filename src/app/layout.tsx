@@ -106,15 +106,14 @@ const structuredData = {
         "Software Freelancing",
       ],
     },
-    {
+    ...siteConfig.leadEngineers.map((eng) => ({
       "@type": "Person",
-      "@id": `${siteConfig.url}/#freelancer`,
-      name: siteConfig.freelancer.name,
-      jobTitle: siteConfig.freelancer.role,
+      name: eng.name,
+      jobTitle: `${eng.title} — ${eng.focus}`,
       worksFor: { "@id": `${siteConfig.url}/#organization` },
       url: `${siteConfig.url}/#freelancing`,
       sameAs: [siteConfig.githubUrl, siteConfig.linkedinUrl],
-    },
+    })),
     {
       "@type": "FAQPage",
       mainEntity: faqItems.map((item) => ({

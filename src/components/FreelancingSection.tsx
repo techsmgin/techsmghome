@@ -45,6 +45,22 @@ export function FreelancingSection({
                 </p>
               </div>
 
+              <div className={styles.engineersList}>
+                {siteConfig.leadEngineers.map((eng) => (
+                  <div key={eng.name} className={styles.engineerItem}>
+                    <div className={styles.engineerAvatar} aria-hidden="true">
+                      {eng.initials}
+                    </div>
+                    <div>
+                      <span className={styles.engineerName}>{eng.name}</span>
+                      <span className={styles.engineerFocus}>
+                        {eng.title} · {eng.focus}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <div className={styles.principlesList}>
                 {engineeringPrinciples.map((p) => (
                   <div key={p.title} className={styles.principleItem}>
