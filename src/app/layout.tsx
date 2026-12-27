@@ -139,6 +139,12 @@ const themeInitScript = `
 })();
 `;
 
+const gtmInitScript = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -151,6 +157,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KXML5ZG5"
+        />
+        <script dangerouslySetInnerHTML={{ __html: gtmInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
