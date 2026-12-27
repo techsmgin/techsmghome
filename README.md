@@ -36,6 +36,9 @@ When modifying this repository, **always** preserve these rules:
 4. **Files Required in `public/`**:
    - `public/CNAME` (`techsmg.in`) — preserves custom domain binding on every deploy.
    - `public/.nojekyll` — prevents GitHub Pages from ignoring `_next/` directories.
+5. **Cloudflare Web Analytics (Must Preserve on All Pages/Layouts)**:
+   - `src/app/layout.tsx` includes the Cloudflare Web Analytics beacon (`https://static.cloudflareinsights.com/beacon.min.js`, token `321e2f038e3142c5b51f36b50e86a6b6`).
+   - All routes under `src/app/` inherit `RootLayout` automatically; if any new standalone HTML page or custom layout is added in the future, **always include** this Cloudflare Web Analytics `<script>` snippet.
 
 ---
 

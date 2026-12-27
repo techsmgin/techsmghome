@@ -162,6 +162,14 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        {/* Cloudflare Web Analytics */}
+        <script
+          defer
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "321e2f038e3142c5b51f36b50e86a6b6"}'
+        />
+        {/* End Cloudflare Web Analytics */}
       </body>
     </html>
   );
