@@ -1,19 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Raleway, Montserrat, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/siteConfig";
 import { faqItems } from "@/data/faqData";
 
-const jakarta = Plus_Jakarta_Sans({
+const raleway = Raleway({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  weight: ["200", "300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-raleway",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -25,8 +27,8 @@ const jetbrains = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#111315" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e12" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -153,7 +155,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${newsreader.variable} ${jetbrains.variable}`}
+      className={`${raleway.variable} ${montserrat.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <head>

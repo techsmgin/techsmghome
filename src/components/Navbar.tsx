@@ -116,7 +116,7 @@ export function Navbar() {
           <a
             href="#query"
             id="nav-start-query"
-            className={`btnPrimary ${styles.ctaCompact}`}
+            className={styles.ctaCompact}
           >
             Start a Query
             <ArrowUpRight size={16} />

@@ -22,24 +22,19 @@ const iconMap = {
 
 export function ServicesSection({ onScopeService }: ServicesSectionProps) {
   return (
-    <section id="services" className="section sectionSubtle">
+    <section id="services" className="section sectionDark">
       <div className="container">
-        <div className={styles.headerRow}>
-          <div>
-            <div className="eyebrow">01 · What We Build</div>
-            <h2 className="sectionTitle">
-              End-to-end digital capabilities for modern businesses.
-            </h2>
-            <p className="sectionLead">
-              Whether you are launching a new digital product from scratch or
-              upgrading an established business&apos;s online presence, every
-              engagement connects engineering with measurable business growth.
-            </p>
-          </div>
-          <a href="#query" className="btnSecondary">
-            Discuss Custom Scope
-            <ArrowRight size={16} />
-          </a>
+        <div className="sectionHeaderCenter">
+          <div className="eyebrow">01 · What We Build</div>
+          <h2 className="sectionTitle">
+            End-to-end digital capabilities{" "}
+            <span className="sectionTitleStrong">for modern businesses.</span>
+          </h2>
+          <p className="sectionLead">
+            Whether you are launching a new digital product from scratch or
+            upgrading an established business&apos;s online presence, every
+            engagement connects engineering with measurable business growth.
+          </p>
         </div>
 
         <div className={styles.grid}>
@@ -48,15 +43,23 @@ export function ServicesSection({ onScopeService }: ServicesSectionProps) {
             return (
               <article key={service.id} className={styles.card}>
                 <div>
-                  <div className={styles.cardTop}>
-                    <div className={styles.iconBox}>
-                      <Icon size={22} />
+                  <div className={styles.cardHeader}>
+                    <div className={styles.cardIdentity}>
+                      <div className={styles.iconBox}>
+                        <Icon size={26} />
+                      </div>
+                      <div>
+                        <h3 className={styles.cardTitle}>{service.title}</h3>
+                        <div className={styles.cardSubtitle}>
+                          {service.subtitle}
+                        </div>
+                      </div>
                     </div>
                     <span className={styles.indexTag}>/{service.index}</span>
                   </div>
 
-                  <h3 className={styles.cardTitle}>{service.title}</h3>
-                  <div className={styles.cardSubtitle}>{service.subtitle}</div>
+                  <hr className={styles.divider} />
+
                   <p className={styles.cardDesc}>{service.description}</p>
 
                   <ul className={styles.deliverables}>
@@ -86,6 +89,13 @@ export function ServicesSection({ onScopeService }: ServicesSectionProps) {
               </article>
             );
           })}
+        </div>
+
+        <div className={styles.sectionCtaRow}>
+          <a href="#query" className="btnPrimary">
+            Discuss Custom Scope
+            <ArrowRight size={16} />
+          </a>
         </div>
       </div>
     </section>

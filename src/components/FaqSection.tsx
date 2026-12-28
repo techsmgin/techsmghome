@@ -9,12 +9,13 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="section sectionSubtle">
-      <div className={`container ${styles.wrapper}`}>
-        <div>
+    <section id="faq" className="section sectionSlate">
+      <div className="container">
+        <div className="sectionHeaderCenter">
           <div className="eyebrow">05 · Common Questions</div>
           <h2 className="sectionTitle">
-            Clarity on process, ownership &amp; SEO.
+            Clarity on process,{" "}
+            <span className="sectionTitleStrong">ownership &amp; SEO.</span>
           </h2>
           <p className="sectionLead">
             Everything you need to know before starting a digital build or
@@ -26,7 +27,10 @@ export function FaqSection() {
           {faqItems.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={item.question} className={styles.item}>
+              <div
+                key={item.question}
+                className={`${styles.item} ${isOpen ? styles.itemOpen : ""}`}
+              >
                 <button
                   type="button"
                   id={`faq-toggle-${idx}`}

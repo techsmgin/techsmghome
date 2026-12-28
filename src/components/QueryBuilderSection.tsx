@@ -214,70 +214,74 @@ export function QueryBuilderSection({
 
   return (
     <section id="query" className="section">
-      <div className={`container ${styles.wrapper}`}>
-        <div>
+      <div className="container">
+        <div className="sectionHeaderCenter">
           <div className="eyebrow">06 · Start Your Project Query</div>
           <h2 className="sectionTitle">
-            Tell us what you&apos;re building or growing.
+            Tell us what you&apos;re{" "}
+            <span className="sectionTitleStrong">building or growing.</span>
           </h2>
-          <p className="sectionLead" style={{ marginBottom: "1.75rem" }}>
+          <p className="sectionLead">
             Use this 3-step scope builder to share your goals—whether it&apos;s
             a new app, website, SEO turnaround, or a direct software freelancing
             engagement.
           </p>
+        </div>
 
-          <div className={styles.asideCard}>
-            <ul className={styles.asideList}>
-              <li className={styles.asideItem}>
-                <CheckCircle2 size={17} className={styles.asideIcon} />
-                <span>
-                  <strong>24-hour response:</strong> You&apos;ll receive a
-                  practical scope breakdown and next-step options.
-                </span>
-              </li>
-              <li className={styles.asideItem}>
-                <CheckCircle2 size={17} className={styles.asideIcon} />
-                <span>
-                  <strong>Zero obligation:</strong> Honest architectural advice
-                  even before any contract begins.
-                </span>
-              </li>
-              <li className={styles.asideItem}>
-                <CheckCircle2 size={17} className={styles.asideIcon} />
-                <span>
-                  <strong>Instant backup:</strong> Send your structured brief
-                  straight to WhatsApp or Email in one click.
-                </span>
-              </li>
-            </ul>
+        <div className={styles.wrapper}>
+          <div>
+            <div className={styles.asideCard}>
+              <ul className={styles.asideList}>
+                <li className={styles.asideItem}>
+                  <CheckCircle2 size={17} className={styles.asideIcon} />
+                  <span>
+                    <strong>24-hour response:</strong> You&apos;ll receive a
+                    practical scope breakdown and next-step options.
+                  </span>
+                </li>
+                <li className={styles.asideItem}>
+                  <CheckCircle2 size={17} className={styles.asideIcon} />
+                  <span>
+                    <strong>Zero obligation:</strong> Honest architectural advice
+                    even before any contract begins.
+                  </span>
+                </li>
+                <li className={styles.asideItem}>
+                  <CheckCircle2 size={17} className={styles.asideIcon} />
+                  <span>
+                    <strong>Instant backup:</strong> Send your structured brief
+                    straight to WhatsApp or Email in one click.
+                  </span>
+                </li>
+              </ul>
 
-            <div className={styles.directBox}>
-              <span className={styles.directLabel}>Prefer Direct Contact?</span>
-              <div className={styles.directLinks}>
-                <a href={siteConfig.phoneHref} className="btnSecondary">
-                  <Phone size={16} />
-                  {siteConfig.phoneDisplay}
-                </a>
-                <a
-                  href={`https://wa.me/${siteConfig.whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btnSecondary"
-                >
-                  <MessageSquare size={16} />
-                  WhatsApp
-                </a>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="btnSecondary"
-                >
-                  <Mail size={16} />
-                  {siteConfig.email}
-                </a>
+              <div className={styles.directBox}>
+                <span className={styles.directLabel}>Prefer Direct Contact?</span>
+                <div className={styles.directLinks}>
+                  <a href={siteConfig.phoneHref} className="btnSecondary">
+                    <Phone size={16} />
+                    {siteConfig.phoneDisplay}
+                  </a>
+                  <a
+                    href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btnSecondary"
+                  >
+                    <MessageSquare size={16} />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="btnSecondary"
+                  >
+                    <Mail size={16} />
+                    {siteConfig.email}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
         <div className={styles.formCard}>
           {submittedRef ? (
@@ -663,6 +667,7 @@ export function QueryBuilderSection({
               </div>
             </form>
           )}
+          </div>
         </div>
       </div>
     </section>

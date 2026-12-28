@@ -9,16 +9,20 @@ interface HeroSectionProps {
 export function HeroSection({ onStartFreelanceQuery }: HeroSectionProps) {
   return (
     <section id="top" className={styles.hero}>
-      <div className={`container ${styles.grid}`}>
+      <div className={styles.shaderBackdrop} aria-hidden="true" />
+      <div className={styles.shaderGlow} aria-hidden="true" />
+
+      <div className={`container ${styles.inner} ${styles.grid}`}>
         <div>
           <div className={styles.kicker}>
-            <ShieldCheck size={15} />
+            <ShieldCheck size={15} className={styles.kickerIcon} />
             <span>techsmg.in · Digital Products &amp; Engineering Studio</span>
           </div>
 
           <h1 className={styles.headline}>
             Digital products &amp;{" "}
-            <span className="serifAccent">online growth</span> built end-to-end.
+            <span className={styles.headlineAccent}>online growth</span> built
+            end-to-end.
           </h1>
 
           <p className={styles.subheadline}>
@@ -37,7 +41,7 @@ export function HeroSection({ onStartFreelanceQuery }: HeroSectionProps) {
             <a
               href="#freelancing"
               id="hero-freelancing-cta"
-              className="btnSecondary"
+              className={styles.heroSecondaryBtn}
               onClick={onStartFreelanceQuery}
             >
               <Code2 size={17} />

@@ -32,22 +32,23 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
       : caseStudies.filter((c) => c.category === activeCategory);
 
   return (
-    <section id="work" className="section sectionSubtle">
+    <section id="work" className="section">
       <div className="container">
-        <div className={styles.headerRow}>
-          <div>
-            <div className="eyebrow">03 · Clients &amp; Selected Work</div>
-            <h2 className="sectionTitle">
-              Live client platforms &amp; products built for real growth.
-            </h2>
-            <p className="sectionLead">
-              Explore live client deployments like{" "}
-              <strong>physicspeptalk.com</strong> and{" "}
-              <strong>puc.physicspeptalk.com</strong> alongside representative
-              app and web builds.
-            </p>
-          </div>
+        <div className="sectionHeaderCenter">
+          <div className="eyebrow">03 · Clients &amp; Selected Work</div>
+          <h2 className="sectionTitle">
+            Live client platforms &amp; products{" "}
+            <span className="sectionTitleStrong">built for real growth.</span>
+          </h2>
+          <p className="sectionLead">
+            Explore live client deployments like{" "}
+            <strong>physicspeptalk.com</strong> and{" "}
+            <strong>puc.physicspeptalk.com</strong> alongside representative app
+            and web builds.
+          </p>
+        </div>
 
+        <div className={styles.filterWrap}>
           <div
             className={styles.filterRow}
             role="group"
@@ -79,18 +80,18 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
                   className={styles.thumb}
                   width={1440}
                   height={900}
-                  loading="lazy"
                 />
-              </div>
-
-              <div className={styles.cardBody}>
-                <div className={styles.catRow}>
+                <div className={styles.thumbScrim}>
                   <span className={styles.catTag}>
-                    {item.isFeaturedClient ? `Live Client · ${item.category}` : item.category}
+                    {item.isFeaturedClient
+                      ? `Live Client · ${item.category}`
+                      : item.category}
                   </span>
                   <span className={styles.clientTag}>{item.clientType}</span>
                 </div>
+              </div>
 
+              <div className={styles.cardBody}>
                 <h3 className={styles.cardTitle}>{item.title}</h3>
                 <p className={styles.cardSummary}>{item.summary}</p>
 
@@ -153,7 +154,11 @@ export function WorkSection({ onSelectSimilar }: WorkSectionProps) {
             <div className={styles.modalHeader}>
               <div>
                 <span className={styles.catTag}>{selectedCase.category}</span>
-                <h3 id="case-modal-title" className={styles.cardTitle}>
+                <h3
+                  id="case-modal-title"
+                  className={styles.cardTitle}
+                  style={{ marginTop: "0.4rem" }}
+                >
                   {selectedCase.title}
                 </h3>
               </div>
